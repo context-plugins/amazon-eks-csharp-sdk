@@ -1,0 +1,69 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonEks.Core.Enum;
+
+namespace AmazonEks.Models.Enums;
+
+/// <summary>
+/// The current status of the capability.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<StatusCapabilitySummary>))]
+public sealed class StatusCapabilitySummary : OpenStringEnum<StatusCapabilitySummary>
+{
+    private StatusCapabilitySummary(string value) : base(value)
+    {
+    }
+
+    public static readonly StatusCapabilitySummary Creating = new("CREATING");
+
+    public static readonly StatusCapabilitySummary CreateFailed = new("CREATE_FAILED");
+
+    public static readonly StatusCapabilitySummary Updating = new("UPDATING");
+
+    public static readonly StatusCapabilitySummary Deleting = new("DELETING");
+
+    public static readonly StatusCapabilitySummary DeleteFailed = new("DELETE_FAILED");
+
+    public static readonly StatusCapabilitySummary Active = new("ACTIVE");
+
+    public static readonly StatusCapabilitySummary Degraded = new("DEGRADED");
+
+    public TResult Match<TResult>(Func<TResult> onCreating,
+        Func<TResult> onCreateFailed,
+        Func<TResult> onUpdating,
+        Func<TResult> onDeleting,
+        Func<TResult> onDeleteFailed,
+        Func<TResult> onActive,
+        Func<TResult> onDegraded,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == Creating => onCreating(),
+            _ when this == CreateFailed => onCreateFailed(),
+            _ when this == Updating => onUpdating(),
+            _ when this == Deleting => onDeleting(),
+            _ when this == DeleteFailed => onDeleteFailed(),
+            _ when this == Active => onActive(),
+            _ when this == Degraded => onDegraded(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onCreating,
+        Action onCreateFailed,
+        Action onUpdating,
+        Action onDeleting,
+        Action onDeleteFailed,
+        Action onActive,
+        Action onDegraded,
+        Action<string> otherwise)
+    {
+        if (this == Creating) onCreating();
+        else if (this == CreateFailed) onCreateFailed();
+        else if (this == Updating) onUpdating();
+        else if (this == Deleting) onDeleting();
+        else if (this == DeleteFailed) onDeleteFailed();
+        else if (this == Active) onActive();
+        else if (this == Degraded) onDegraded();
+        else otherwise(Value);
+    }
+}
