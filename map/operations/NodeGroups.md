@@ -12,6 +12,7 @@ Accessor: `client.NodeGroups` · Source: `src/AmazonEks/Api/NodeGroups.cs` · 4 
 - **Signature**: `CreateNodegroup(CreateNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `CreateNodegroupResponse`
+- **Result**: `Task<ApiResult<CreateNodegroupResponse, CreateNodegroupError>> CreateNodegroupAsResult(CreateNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateNodegroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.NodeGroups` · Source: `src/AmazonEks/Api/NodeGroups.cs` · 4 
 - **Signature**: `DeleteNodegroup(DeleteNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `NodegroupName`
 - **Returns**: `DeleteNodegroupResponse`
+- **Result**: `Task<ApiResult<DeleteNodegroupResponse, DeleteNodegroupError>> DeleteNodegroupAsResult(DeleteNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteNodegroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.NodeGroups` · Source: `src/AmazonEks/Api/NodeGroups.cs` · 4 
 - **Signature**: `DescribeNodegroup(DescribeNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `NodegroupName`
 - **Returns**: `DescribeNodegroupResponse`
+- **Result**: `Task<ApiResult<DescribeNodegroupResponse, DescribeNodegroupError>> DescribeNodegroupAsResult(DescribeNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeNodegroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.NodeGroups` · Source: `src/AmazonEks/Api/NodeGroups.cs` · 4 
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListNodegroupsResponse`
+- **Result**: `Task<ApiResult<ListNodegroupsResponse, ListNodegroupsError>> ListNodegroupsAsResult(ListNodegroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListNodegroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

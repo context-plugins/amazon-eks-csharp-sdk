@@ -13,6 +13,7 @@ Accessor: `client.Updates` · Source: `src/AmazonEks/Api/Updates.cs` · 4 operat
   - required: `Name`, `UpdateId`
 - **Query params (wire ← C#)**: `nodegroupName` ← `NodegroupName`, `addonName` ← `AddonName`, `capabilityName` ← `CapabilityName`
 - **Returns**: `DescribeUpdateResponse`
+- **Result**: `Task<ApiResult<DescribeUpdateResponse, DescribeUpdateError>> DescribeUpdateAsResult(DescribeUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeUpdateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Updates` · Source: `src/AmazonEks/Api/Updates.cs` · 4 operat
   - required: `Name`
 - **Query params (wire ← C#)**: `nodegroupName` ← `NodegroupName`, `addonName` ← `AddonName`, `capabilityName` ← `CapabilityName`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListUpdatesResponse`
+- **Result**: `Task<ApiResult<ListUpdatesResponse, ListUpdatesError>> ListUpdatesAsResult(ListUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListUpdatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Updates` · Source: `src/AmazonEks/Api/Updates.cs` · 4 operat
 - **Signature**: `UpdateAddon2(UpdateAddon2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `AddonName`
 - **Returns**: `UpdateAddonResponseAmazonElasticKubernetesServiceUpdatesApi`
+- **Result**: `Task<ApiResult<UpdateAddonResponseAmazonElasticKubernetesServiceUpdatesApi, UpdateAddon2Error>> UpdateAddon2AsResult(UpdateAddon2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAddon2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +73,7 @@ Accessor: `client.Updates` · Source: `src/AmazonEks/Api/Updates.cs` · 4 operat
 - **Signature**: `UpdateClusterVersion(UpdateClusterVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `UpdateClusterVersionResponse`
+- **Result**: `Task<ApiResult<UpdateClusterVersionResponse, UpdateClusterVersionError>> UpdateClusterVersionAsResult(UpdateClusterVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateClusterVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

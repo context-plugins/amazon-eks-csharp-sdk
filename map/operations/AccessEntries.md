@@ -12,6 +12,7 @@ Accessor: `client.AccessEntries` · Source: `src/AmazonEks/Api/AccessEntries.cs`
 - **Signature**: `CreateAccessEntry(CreateAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `CreateAccessEntryResponse`
+- **Result**: `Task<ApiResult<CreateAccessEntryResponse, CreateAccessEntryError>> CreateAccessEntryAsResult(CreateAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAccessEntryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.AccessEntries` · Source: `src/AmazonEks/Api/AccessEntries.cs`
 - **Signature**: `DeleteAccessEntry(DeleteAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `PrincipalArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteAccessEntryError>> DeleteAccessEntryAsResult(DeleteAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAccessEntryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.AccessEntries` · Source: `src/AmazonEks/Api/AccessEntries.cs`
 - **Signature**: `DescribeAccessEntry(DescribeAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `PrincipalArn`
 - **Returns**: `DescribeAccessEntryResponse`
+- **Result**: `Task<ApiResult<DescribeAccessEntryResponse, DescribeAccessEntryError>> DescribeAccessEntryAsResult(DescribeAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAccessEntryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.AccessEntries` · Source: `src/AmazonEks/Api/AccessEntries.cs`
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `associatedPolicyArn` ← `AssociatedPolicyArn`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAccessEntriesResponse`
+- **Result**: `Task<ApiResult<ListAccessEntriesResponse, ListAccessEntriesError>> ListAccessEntriesAsResult(ListAccessEntriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccessEntriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +90,7 @@ Accessor: `client.AccessEntries` · Source: `src/AmazonEks/Api/AccessEntries.cs`
 - **Signature**: `UpdateAccessEntry(UpdateAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `PrincipalArn`
 - **Returns**: `UpdateAccessEntryResponse`
+- **Result**: `Task<ApiResult<UpdateAccessEntryResponse, UpdateAccessEntryError>> UpdateAccessEntryAsResult(UpdateAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAccessEntryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

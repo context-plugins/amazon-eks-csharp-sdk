@@ -12,6 +12,7 @@ Accessor: `client.PodIdentityAssociations` · Source: `src/AmazonEks/Api/PodIden
 - **Signature**: `CreatePodIdentityAssociation(CreatePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `CreatePodIdentityAssociationResponse`
+- **Result**: `Task<ApiResult<CreatePodIdentityAssociationResponse, CreatePodIdentityAssociationError>> CreatePodIdentityAssociationAsResult(CreatePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePodIdentityAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.PodIdentityAssociations` · Source: `src/AmazonEks/Api/PodIden
 - **Signature**: `DeletePodIdentityAssociation(DeletePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `AssociationId`
 - **Returns**: `DeletePodIdentityAssociationResponse`
+- **Result**: `Task<ApiResult<DeletePodIdentityAssociationResponse, DeletePodIdentityAssociationError>> DeletePodIdentityAssociationAsResult(DeletePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePodIdentityAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.PodIdentityAssociations` · Source: `src/AmazonEks/Api/PodIden
 - **Signature**: `DescribePodIdentityAssociation(DescribePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `AssociationId`
 - **Returns**: `DescribePodIdentityAssociationResponse`
+- **Result**: `Task<ApiResult<DescribePodIdentityAssociationResponse, DescribePodIdentityAssociationError>> DescribePodIdentityAssociationAsResult(DescribePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePodIdentityAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.PodIdentityAssociations` · Source: `src/AmazonEks/Api/PodIden
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `namespace` ← `Namespace`, `serviceAccount` ← `ServiceAccount`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPodIdentityAssociationsResponse`
+- **Result**: `Task<ApiResult<ListPodIdentityAssociationsResponse, ListPodIdentityAssociationsError>> ListPodIdentityAssociationsAsResult(ListPodIdentityAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPodIdentityAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +91,7 @@ Accessor: `client.PodIdentityAssociations` · Source: `src/AmazonEks/Api/PodIden
 - **Signature**: `UpdatePodIdentityAssociation(UpdatePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `AssociationId`
 - **Returns**: `UpdatePodIdentityAssociationResponse`
+- **Result**: `Task<ApiResult<UpdatePodIdentityAssociationResponse, UpdatePodIdentityAssociationError>> UpdatePodIdentityAssociationAsResult(UpdatePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePodIdentityAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

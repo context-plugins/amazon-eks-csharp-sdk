@@ -12,6 +12,7 @@ Accessor: `client.AddOns` · Source: `src/AmazonEks/Api/AddOns.cs` · 6 operatio
 - **Signature**: `CreateAddon(CreateAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `CreateAddonResponse`
+- **Result**: `Task<ApiResult<CreateAddonResponse, CreateAddonError>> CreateAddonAsResult(CreateAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAddonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.AddOns` · Source: `src/AmazonEks/Api/AddOns.cs` · 6 operatio
   - required: `ClusterName`, `AddonName`
 - **Query params (wire ← C#)**: `preserve` ← `Preserve`
 - **Returns**: `DeleteAddonResponse`
+- **Result**: `Task<ApiResult<DeleteAddonResponse, DeleteAddonError>> DeleteAddonAsResult(DeleteAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAddonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.AddOns` · Source: `src/AmazonEks/Api/AddOns.cs` · 6 operatio
 - **Signature**: `DescribeAddon(DescribeAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `AddonName`
 - **Returns**: `DescribeAddonResponse`
+- **Result**: `Task<ApiResult<DescribeAddonResponse, DescribeAddonError>> DescribeAddonAsResult(DescribeAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAddonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +73,7 @@ Accessor: `client.AddOns` · Source: `src/AmazonEks/Api/AddOns.cs` · 6 operatio
   - required: `AddonName`, `AddonVersion`
 - **Query params (wire ← C#)**: `addonName` ← `AddonName`, `addonVersion` ← `AddonVersion`
 - **Returns**: `DescribeAddonConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeAddonConfigurationResponse, DescribeAddonConfigurationError>> DescribeAddonConfigurationAsResult(DescribeAddonConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAddonConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.AddOns` · Source: `src/AmazonEks/Api/AddOns.cs` · 6 operatio
 - **Signature**: `DescribeAddonVersions(DescribeAddonVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `kubernetesVersion` ← `KubernetesVersion`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `addonName` ← `AddonName`, `types` ← `Types`, `publishers` ← `Publishers`, `owners` ← `Owners`
 - **Returns**: `DescribeAddonVersionsResponse`
+- **Result**: `Task<ApiResult<DescribeAddonVersionsResponse, DescribeAddonVersionsError>> DescribeAddonVersionsAsResult(DescribeAddonVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAddonVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -107,6 +112,7 @@ Accessor: `client.AddOns` · Source: `src/AmazonEks/Api/AddOns.cs` · 6 operatio
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAddonsResponse`
+- **Result**: `Task<ApiResult<ListAddonsResponse, ListAddonsError>> ListAddonsAsResult(ListAddonsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAddonsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

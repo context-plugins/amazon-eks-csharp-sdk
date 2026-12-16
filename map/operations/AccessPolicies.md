@@ -12,6 +12,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonEks/Api/AccessPolicies.c
 - **Signature**: `AssociateAccessPolicy(AssociateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `PrincipalArn`
 - **Returns**: `AssociateAccessPolicyResponse`
+- **Result**: `Task<ApiResult<AssociateAccessPolicyResponse, AssociateAccessPolicyError>> AssociateAccessPolicyAsResult(AssociateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateAccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonEks/Api/AccessPolicies.c
 - **Signature**: `DisassociateAccessPolicy(DisassociateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `PrincipalArn`, `PolicyArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateAccessPolicyError>> DisassociateAccessPolicyAsResult(DisassociateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateAccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonEks/Api/AccessPolicies.c
 - **Signature**: `ListAccessPolicies(ListAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAccessPoliciesResponse`
+- **Result**: `Task<ApiResult<ListAccessPoliciesResponse, ListAccessPoliciesError>> ListAccessPoliciesAsResult(ListAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccessPoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -65,6 +68,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonEks/Api/AccessPolicies.c
   - required: `ClusterName`, `PrincipalArn`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAssociatedAccessPoliciesResponse`
+- **Result**: `Task<ApiResult<ListAssociatedAccessPoliciesResponse, ListAssociatedAccessPoliciesError>> ListAssociatedAccessPoliciesAsResult(ListAssociatedAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssociatedAccessPoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

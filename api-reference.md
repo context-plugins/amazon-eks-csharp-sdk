@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,33 @@ catch (ApiException<CreateAccessEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessEntries.CreateAccessEntryAsResult(new CreateAccessEntryRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAccessEntryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +97,8 @@ catch (ApiException<CreateAccessEntryError> ex)
 **OnSuccess**: <code>[CreateAccessEntryResponse](src/AmazonEks/Models/CreateAccessEntryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateAccessEntryError](src/AmazonEks/Errors/CreateAccessEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAccessEntryResponse, CreateAccessEntryError&gt;&gt; CreateAccessEntryAsResult(CreateAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -122,6 +151,34 @@ catch (ApiException<DeleteAccessEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessEntries.DeleteAccessEntryAsResult(new DeleteAccessEntryRequest
+{
+    ClusterName = "some example string",
+    PrincipalArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -140,6 +197,8 @@ catch (ApiException<DeleteAccessEntryError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessEntryError](src/AmazonEks/Errors/DeleteAccessEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAccessEntryError&gt;&gt; DeleteAccessEntryAsResult(DeleteAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -192,6 +251,34 @@ catch (ApiException<DescribeAccessEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessEntries.DescribeAccessEntryAsResult(new DescribeAccessEntryRequest
+{
+    ClusterName = "some example string",
+    PrincipalArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAccessEntryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -210,6 +297,8 @@ catch (ApiException<DescribeAccessEntryError> ex)
 **OnSuccess**: <code>[DescribeAccessEntryResponse](src/AmazonEks/Models/DescribeAccessEntryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeAccessEntryError](src/AmazonEks/Errors/DescribeAccessEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAccessEntryResponse, DescribeAccessEntryError&gt;&gt; DescribeAccessEntryAsResult(DescribeAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -261,6 +350,33 @@ catch (ApiException<ListAccessEntriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessEntries.ListAccessEntriesAsResult(new ListAccessEntriesRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAccessEntriesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -279,6 +395,8 @@ catch (ApiException<ListAccessEntriesError> ex)
 **OnSuccess**: <code>[ListAccessEntriesResponse](src/AmazonEks/Models/ListAccessEntriesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListAccessEntriesError](src/AmazonEks/Errors/ListAccessEntriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAccessEntriesResponse, ListAccessEntriesError&gt;&gt; ListAccessEntriesAsResult(ListAccessEntriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -331,6 +449,34 @@ catch (ApiException<UpdateAccessEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessEntries.UpdateAccessEntryAsResult(new UpdateAccessEntryRequest
+{
+    ClusterName = "some example string",
+    PrincipalArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAccessEntryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -349,6 +495,8 @@ catch (ApiException<UpdateAccessEntryError> ex)
 **OnSuccess**: <code>[UpdateAccessEntryResponse](src/AmazonEks/Models/UpdateAccessEntryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateAccessEntryError](src/AmazonEks/Errors/UpdateAccessEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAccessEntryResponse, UpdateAccessEntryError&gt;&gt; UpdateAccessEntryAsResult(UpdateAccessEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -405,6 +553,34 @@ catch (ApiException<AssociateAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.AssociateAccessPolicyAsResult(new AssociateAccessPolicyRequest
+{
+    ClusterName = "some example string",
+    PrincipalArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateAccessPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -423,6 +599,8 @@ catch (ApiException<AssociateAccessPolicyError> ex)
 **OnSuccess**: <code>[AssociateAccessPolicyResponse](src/AmazonEks/Models/AssociateAccessPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[AssociateAccessPolicyError](src/AmazonEks/Errors/AssociateAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateAccessPolicyResponse, AssociateAccessPolicyError&gt;&gt; AssociateAccessPolicyAsResult(AssociateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -476,6 +654,35 @@ catch (ApiException<DisassociateAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.DisassociateAccessPolicyAsResult(new DisassociateAccessPolicyRequest
+{
+    ClusterName = "some example string",
+    PrincipalArn = "some example string",
+    PolicyArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -494,6 +701,8 @@ catch (ApiException<DisassociateAccessPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DisassociateAccessPolicyError](src/AmazonEks/Errors/DisassociateAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateAccessPolicyError&gt;&gt; DisassociateAccessPolicyAsResult(DisassociateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -542,6 +751,30 @@ catch (ApiException<ListAccessPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.ListAccessPoliciesAsResult(new ListAccessPoliciesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAccessPoliciesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -560,6 +793,8 @@ catch (ApiException<ListAccessPoliciesError> ex)
 **OnSuccess**: <code>[ListAccessPoliciesResponse](src/AmazonEks/Models/ListAccessPoliciesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListAccessPoliciesError](src/AmazonEks/Errors/ListAccessPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAccessPoliciesResponse, ListAccessPoliciesError&gt;&gt; ListAccessPoliciesAsResult(ListAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -612,6 +847,34 @@ catch (ApiException<ListAssociatedAccessPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.ListAssociatedAccessPoliciesAsResult(new ListAssociatedAccessPoliciesRequest
+{
+    ClusterName = "some example string",
+    PrincipalArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssociatedAccessPoliciesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -630,6 +893,8 @@ catch (ApiException<ListAssociatedAccessPoliciesError> ex)
 **OnSuccess**: <code>[ListAssociatedAccessPoliciesResponse](src/AmazonEks/Models/ListAssociatedAccessPoliciesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListAssociatedAccessPoliciesError](src/AmazonEks/Errors/ListAssociatedAccessPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssociatedAccessPoliciesResponse, ListAssociatedAccessPoliciesError&gt;&gt; ListAssociatedAccessPoliciesAsResult(ListAssociatedAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -682,6 +947,30 @@ catch (ApiException<CreateAddonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AddOns.CreateAddonAsResult(new CreateAddonRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAddonResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -700,6 +989,8 @@ catch (ApiException<CreateAddonError> ex)
 **OnSuccess**: <code>[CreateAddonResponse](src/AmazonEks/Models/CreateAddonResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateAddonError](src/AmazonEks/Errors/CreateAddonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAddonResponse, CreateAddonError&gt;&gt; CreateAddonAsResult(CreateAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -752,6 +1043,34 @@ catch (ApiException<DeleteAddonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AddOns.DeleteAddonAsResult(new DeleteAddonRequest
+{
+    ClusterName = "some example string",
+    AddonName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAddonResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -770,6 +1089,8 @@ catch (ApiException<DeleteAddonError> ex)
 **OnSuccess**: <code>[DeleteAddonResponse](src/AmazonEks/Models/DeleteAddonResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteAddonError](src/AmazonEks/Errors/DeleteAddonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAddonResponse, DeleteAddonError&gt;&gt; DeleteAddonAsResult(DeleteAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -822,6 +1143,34 @@ catch (ApiException<DescribeAddonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AddOns.DescribeAddonAsResult(new DescribeAddonRequest
+{
+    ClusterName = "some example string",
+    AddonName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAddonResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -840,6 +1189,8 @@ catch (ApiException<DescribeAddonError> ex)
 **OnSuccess**: <code>[DescribeAddonResponse](src/AmazonEks/Models/DescribeAddonResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeAddonError](src/AmazonEks/Errors/DescribeAddonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAddonResponse, DescribeAddonError&gt;&gt; DescribeAddonAsResult(DescribeAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -892,6 +1243,34 @@ catch (ApiException<DescribeAddonConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AddOns.DescribeAddonConfigurationAsResult(new DescribeAddonConfigurationRequest
+{
+    AddonName = "some example string",
+    AddonVersion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAddonConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -910,6 +1289,8 @@ catch (ApiException<DescribeAddonConfigurationError> ex)
 **OnSuccess**: <code>[DescribeAddonConfigurationResponse](src/AmazonEks/Models/DescribeAddonConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeAddonConfigurationError](src/AmazonEks/Errors/DescribeAddonConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAddonConfigurationResponse, DescribeAddonConfigurationError&gt;&gt; DescribeAddonConfigurationAsResult(DescribeAddonConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -958,6 +1339,30 @@ catch (ApiException<DescribeAddonVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AddOns.DescribeAddonVersionsAsResult(new DescribeAddonVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAddonVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -976,6 +1381,8 @@ catch (ApiException<DescribeAddonVersionsError> ex)
 **OnSuccess**: <code>[DescribeAddonVersionsResponse](src/AmazonEks/Models/DescribeAddonVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeAddonVersionsError](src/AmazonEks/Errors/DescribeAddonVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAddonVersionsResponse, DescribeAddonVersionsError&gt;&gt; DescribeAddonVersionsAsResult(DescribeAddonVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1024,6 +1431,30 @@ catch (ApiException<ListAddonsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AddOns.ListAddonsAsResult(new ListAddonsRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAddonsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1042,6 +1473,8 @@ catch (ApiException<ListAddonsError> ex)
 **OnSuccess**: <code>[ListAddonsResponse](src/AmazonEks/Models/ListAddonsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListAddonsError](src/AmazonEks/Errors/ListAddonsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAddonsResponse, ListAddonsError&gt;&gt; ListAddonsAsResult(ListAddonsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1097,6 +1530,33 @@ catch (ApiException<CreateCapabilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capabilities.CreateCapabilityAsResult(new CreateCapabilityRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCapabilityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1115,6 +1575,8 @@ catch (ApiException<CreateCapabilityError> ex)
 **OnSuccess**: <code>[CreateCapabilityResponse](src/AmazonEks/Models/CreateCapabilityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateCapabilityError](src/AmazonEks/Errors/CreateCapabilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCapabilityResponse, CreateCapabilityError&gt;&gt; CreateCapabilityAsResult(CreateCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1167,6 +1629,34 @@ catch (ApiException<DeleteCapabilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capabilities.DeleteCapabilityAsResult(new DeleteCapabilityRequest
+{
+    ClusterName = "some example string",
+    CapabilityName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteCapabilityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1185,6 +1675,8 @@ catch (ApiException<DeleteCapabilityError> ex)
 **OnSuccess**: <code>[DeleteCapabilityResponse](src/AmazonEks/Models/DeleteCapabilityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteCapabilityError](src/AmazonEks/Errors/DeleteCapabilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteCapabilityResponse, DeleteCapabilityError&gt;&gt; DeleteCapabilityAsResult(DeleteCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1237,6 +1729,34 @@ catch (ApiException<DescribeCapabilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capabilities.DescribeCapabilityAsResult(new DescribeCapabilityRequest
+{
+    ClusterName = "some example string",
+    CapabilityName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCapabilityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1255,6 +1775,8 @@ catch (ApiException<DescribeCapabilityError> ex)
 **OnSuccess**: <code>[DescribeCapabilityResponse](src/AmazonEks/Models/DescribeCapabilityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeCapabilityError](src/AmazonEks/Errors/DescribeCapabilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCapabilityResponse, DescribeCapabilityError&gt;&gt; DescribeCapabilityAsResult(DescribeCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1306,6 +1828,33 @@ catch (ApiException<ListCapabilitiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capabilities.ListCapabilitiesAsResult(new ListCapabilitiesRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCapabilitiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1324,6 +1873,8 @@ catch (ApiException<ListCapabilitiesError> ex)
 **OnSuccess**: <code>[ListCapabilitiesResponse](src/AmazonEks/Models/ListCapabilitiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListCapabilitiesError](src/AmazonEks/Errors/ListCapabilitiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCapabilitiesResponse, ListCapabilitiesError&gt;&gt; ListCapabilitiesAsResult(ListCapabilitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1376,6 +1927,34 @@ catch (ApiException<UpdateCapabilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capabilities.UpdateCapabilityAsResult(new UpdateCapabilityRequest
+{
+    ClusterName = "some example string",
+    CapabilityName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateCapabilityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1394,6 +1973,8 @@ catch (ApiException<UpdateCapabilityError> ex)
 **OnSuccess**: <code>[UpdateCapabilityResponse](src/AmazonEks/Models/UpdateCapabilityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateCapabilityError](src/AmazonEks/Errors/UpdateCapabilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateCapabilityResponse, UpdateCapabilityError&gt;&gt; UpdateCapabilityAsResult(UpdateCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1449,6 +2030,31 @@ catch (ApiException<CreateCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CertificateAuthorities.CreateCertificateAuthorityAsResult(
+    new CreateCertificateAuthorityRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCertificateAuthorityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1467,6 +2073,8 @@ catch (ApiException<CreateCertificateAuthorityError> ex)
 **OnSuccess**: <code>[CreateCertificateAuthorityResponse](src/AmazonEks/Models/CreateCertificateAuthorityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateCertificateAuthorityError](src/AmazonEks/Errors/CreateCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCertificateAuthorityResponse, CreateCertificateAuthorityError&gt;&gt; CreateCertificateAuthorityAsResult(CreateCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1519,6 +2127,35 @@ catch (ApiException<DeleteCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CertificateAuthorities.DeleteCertificateAuthorityAsResult(
+    new DeleteCertificateAuthorityRequest
+    {
+        ClusterName = "some example string",
+        CertificateAuthorityId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteCertificateAuthorityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1537,6 +2174,8 @@ catch (ApiException<DeleteCertificateAuthorityError> ex)
 **OnSuccess**: <code>[DeleteCertificateAuthorityResponse](src/AmazonEks/Models/DeleteCertificateAuthorityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteCertificateAuthorityError](src/AmazonEks/Errors/DeleteCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteCertificateAuthorityResponse, DeleteCertificateAuthorityError&gt;&gt; DeleteCertificateAuthorityAsResult(DeleteCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1590,6 +2229,35 @@ catch (ApiException<DescribeCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CertificateAuthorities.DescribeCertificateAuthorityAsResult(
+    new DescribeCertificateAuthorityRequest
+    {
+        ClusterName = "some example string",
+        CertificateAuthorityId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCertificateAuthorityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1608,6 +2276,8 @@ catch (ApiException<DescribeCertificateAuthorityError> ex)
 **OnSuccess**: <code>[DescribeCertificateAuthorityResponse](src/AmazonEks/Models/DescribeCertificateAuthorityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeCertificateAuthorityError](src/AmazonEks/Errors/DescribeCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCertificateAuthorityResponse, DescribeCertificateAuthorityError&gt;&gt; DescribeCertificateAuthorityAsResult(DescribeCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1659,6 +2329,31 @@ catch (ApiException<ListCertificateAuthoritiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CertificateAuthorities.ListCertificateAuthoritiesAsResult(
+    new ListCertificateAuthoritiesRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCertificateAuthoritiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1677,6 +2372,8 @@ catch (ApiException<ListCertificateAuthoritiesError> ex)
 **OnSuccess**: <code>[ListCertificateAuthoritiesResponse](src/AmazonEks/Models/ListCertificateAuthoritiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListCertificateAuthoritiesError](src/AmazonEks/Errors/ListCertificateAuthoritiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCertificateAuthoritiesResponse, ListCertificateAuthoritiesError&gt;&gt; ListCertificateAuthoritiesAsResult(ListCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1743,6 +2440,44 @@ catch (ApiException<CreateClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.CreateClusterAsResult(new CreateClusterRequest
+{
+    Body = new ClustersRequest
+    {
+        Name = "prod",
+        Version = "1.10",
+        RoleArn = "arn:aws:iam::012345678910:role/eks-service-role-AWSServiceRoleForAmazonEKS-J7ONKE3BQ4PI",
+        ResourcesVpcConfig = new VpcConfigRequest
+        {
+            SubnetIds = ["subnet-6782e71e", "subnet-e7e761ac"],
+            SecurityGroupIds = ["sg-6979fe18"],
+        },
+        ClientRequestToken = "1d2129a1-3d38-460a-9756-e5b91fddb951",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1761,6 +2496,8 @@ catch (ApiException<CreateClusterError> ex)
 **OnSuccess**: <code>[CreateClusterResponse](src/AmazonEks/Models/CreateClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateClusterError](src/AmazonEks/Errors/CreateClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateClusterResponse, CreateClusterError&gt;&gt; CreateClusterAsResult(CreateClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1809,6 +2546,30 @@ catch (ApiException<DeleteClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DeleteClusterAsResult(new DeleteClusterRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1827,6 +2588,8 @@ catch (ApiException<DeleteClusterError> ex)
 **OnSuccess**: <code>[DeleteClusterResponse](src/AmazonEks/Models/DeleteClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteClusterError](src/AmazonEks/Errors/DeleteClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteClusterResponse, DeleteClusterError&gt;&gt; DeleteClusterAsResult(DeleteClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1875,6 +2638,30 @@ catch (ApiException<DescribeClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DescribeClusterAsResult(new DescribeClusterRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1893,6 +2680,8 @@ catch (ApiException<DescribeClusterError> ex)
 **OnSuccess**: <code>[DescribeClusterResponse](src/AmazonEks/Models/DescribeClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeClusterError](src/AmazonEks/Errors/DescribeClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeClusterResponse, DescribeClusterError&gt;&gt; DescribeClusterAsResult(DescribeClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1941,6 +2730,30 @@ catch (ApiException<ListClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListClustersAsResult(new ListClustersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClustersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1959,6 +2772,8 @@ catch (ApiException<ListClustersError> ex)
 **OnSuccess**: <code>[ListClustersResponse](src/AmazonEks/Models/ListClustersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListClustersError](src/AmazonEks/Errors/ListClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClustersResponse, ListClustersError&gt;&gt; ListClustersAsResult(ListClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2012,6 +2827,31 @@ catch (ApiException<CreateEksAnywhereSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EksAnywhereSubscriptions.CreateEksAnywhereSubscriptionAsResult(
+    new CreateEksAnywhereSubscriptionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEksAnywhereSubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2030,6 +2870,8 @@ catch (ApiException<CreateEksAnywhereSubscriptionError> ex)
 **OnSuccess**: <code>[CreateEksAnywhereSubscriptionResponse](src/AmazonEks/Models/CreateEksAnywhereSubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateEksAnywhereSubscriptionError](src/AmazonEks/Errors/CreateEksAnywhereSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEksAnywhereSubscriptionResponse, CreateEksAnywhereSubscriptionError&gt;&gt; CreateEksAnywhereSubscriptionAsResult(CreateEksAnywhereSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2079,6 +2921,31 @@ catch (ApiException<DeleteEksAnywhereSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EksAnywhereSubscriptions.DeleteEksAnywhereSubscriptionAsResult(
+    new DeleteEksAnywhereSubscriptionRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteEksAnywhereSubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2097,6 +2964,8 @@ catch (ApiException<DeleteEksAnywhereSubscriptionError> ex)
 **OnSuccess**: <code>[DeleteEksAnywhereSubscriptionResponse](src/AmazonEks/Models/DeleteEksAnywhereSubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteEksAnywhereSubscriptionError](src/AmazonEks/Errors/DeleteEksAnywhereSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteEksAnywhereSubscriptionResponse, DeleteEksAnywhereSubscriptionError&gt;&gt; DeleteEksAnywhereSubscriptionAsResult(DeleteEksAnywhereSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2146,6 +3015,31 @@ catch (ApiException<DescribeEksAnywhereSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EksAnywhereSubscriptions.DescribeEksAnywhereSubscriptionAsResult(
+    new DescribeEksAnywhereSubscriptionRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeEksAnywhereSubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2164,6 +3058,8 @@ catch (ApiException<DescribeEksAnywhereSubscriptionError> ex)
 **OnSuccess**: <code>[DescribeEksAnywhereSubscriptionResponse](src/AmazonEks/Models/DescribeEksAnywhereSubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeEksAnywhereSubscriptionError](src/AmazonEks/Errors/DescribeEksAnywhereSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeEksAnywhereSubscriptionResponse, DescribeEksAnywhereSubscriptionError&gt;&gt; DescribeEksAnywhereSubscriptionAsResult(DescribeEksAnywhereSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2213,6 +3109,31 @@ catch (ApiException<ListEksAnywhereSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EksAnywhereSubscriptions.ListEksAnywhereSubscriptionsAsResult(
+    new ListEksAnywhereSubscriptionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEksAnywhereSubscriptionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2231,6 +3152,8 @@ catch (ApiException<ListEksAnywhereSubscriptionsError> ex)
 **OnSuccess**: <code>[ListEksAnywhereSubscriptionsResponse](src/AmazonEks/Models/ListEksAnywhereSubscriptionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListEksAnywhereSubscriptionsError](src/AmazonEks/Errors/ListEksAnywhereSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEksAnywhereSubscriptionsResponse, ListEksAnywhereSubscriptionsError&gt;&gt; ListEksAnywhereSubscriptionsAsResult(ListEksAnywhereSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2280,6 +3203,31 @@ catch (ApiException<UpdateEksAnywhereSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EksAnywhereSubscriptions.UpdateEksAnywhereSubscriptionAsResult(
+    new UpdateEksAnywhereSubscriptionRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEksAnywhereSubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2298,6 +3246,8 @@ catch (ApiException<UpdateEksAnywhereSubscriptionError> ex)
 **OnSuccess**: <code>[UpdateEksAnywhereSubscriptionResponse](src/AmazonEks/Models/UpdateEksAnywhereSubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateEksAnywhereSubscriptionError](src/AmazonEks/Errors/UpdateEksAnywhereSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEksAnywhereSubscriptionResponse, UpdateEksAnywhereSubscriptionError&gt;&gt; UpdateEksAnywhereSubscriptionAsResult(UpdateEksAnywhereSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2353,6 +3303,33 @@ catch (ApiException<CreateFargateProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FargateProfiles.CreateFargateProfileAsResult(new CreateFargateProfileRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFargateProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2371,6 +3348,8 @@ catch (ApiException<CreateFargateProfileError> ex)
 **OnSuccess**: <code>[CreateFargateProfileResponse](src/AmazonEks/Models/CreateFargateProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateFargateProfileError](src/AmazonEks/Errors/CreateFargateProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFargateProfileResponse, CreateFargateProfileError&gt;&gt; CreateFargateProfileAsResult(CreateFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2423,6 +3402,34 @@ catch (ApiException<DeleteFargateProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FargateProfiles.DeleteFargateProfileAsResult(new DeleteFargateProfileRequest
+{
+    ClusterName = "some example string",
+    FargateProfileName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteFargateProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2441,6 +3448,8 @@ catch (ApiException<DeleteFargateProfileError> ex)
 **OnSuccess**: <code>[DeleteFargateProfileResponse](src/AmazonEks/Models/DeleteFargateProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteFargateProfileError](src/AmazonEks/Errors/DeleteFargateProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteFargateProfileResponse, DeleteFargateProfileError&gt;&gt; DeleteFargateProfileAsResult(DeleteFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2493,6 +3502,34 @@ catch (ApiException<DescribeFargateProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FargateProfiles.DescribeFargateProfileAsResult(new DescribeFargateProfileRequest
+{
+    ClusterName = "some example string",
+    FargateProfileName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeFargateProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2511,6 +3548,8 @@ catch (ApiException<DescribeFargateProfileError> ex)
 **OnSuccess**: <code>[DescribeFargateProfileResponse](src/AmazonEks/Models/DescribeFargateProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeFargateProfileError](src/AmazonEks/Errors/DescribeFargateProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeFargateProfileResponse, DescribeFargateProfileError&gt;&gt; DescribeFargateProfileAsResult(DescribeFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2562,6 +3601,33 @@ catch (ApiException<ListFargateProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FargateProfiles.ListFargateProfilesAsResult(new ListFargateProfilesRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFargateProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2580,6 +3646,8 @@ catch (ApiException<ListFargateProfilesError> ex)
 **OnSuccess**: <code>[ListFargateProfilesResponse](src/AmazonEks/Models/ListFargateProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListFargateProfilesError](src/AmazonEks/Errors/ListFargateProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFargateProfilesResponse, ListFargateProfilesError&gt;&gt; ListFargateProfilesAsResult(ListFargateProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2633,6 +3701,31 @@ catch (ApiException<AssociateIdentityProviderConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IdentityProviderConfigs.AssociateIdentityProviderConfigAsResult(
+    new AssociateIdentityProviderConfigRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateIdentityProviderConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2651,6 +3744,8 @@ catch (ApiException<AssociateIdentityProviderConfigError> ex)
 **OnSuccess**: <code>[AssociateIdentityProviderConfigResponse](src/AmazonEks/Models/AssociateIdentityProviderConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[AssociateIdentityProviderConfigError](src/AmazonEks/Errors/AssociateIdentityProviderConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateIdentityProviderConfigResponse, AssociateIdentityProviderConfigError&gt;&gt; AssociateIdentityProviderConfigAsResult(AssociateIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2700,6 +3795,31 @@ catch (ApiException<DescribeIdentityProviderConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IdentityProviderConfigs.DescribeIdentityProviderConfigAsResult(
+    new DescribeIdentityProviderConfigRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeIdentityProviderConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2718,6 +3838,8 @@ catch (ApiException<DescribeIdentityProviderConfigError> ex)
 **OnSuccess**: <code>[DescribeIdentityProviderConfigResponse](src/AmazonEks/Models/DescribeIdentityProviderConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeIdentityProviderConfigError](src/AmazonEks/Errors/DescribeIdentityProviderConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeIdentityProviderConfigResponse, DescribeIdentityProviderConfigError&gt;&gt; DescribeIdentityProviderConfigAsResult(DescribeIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2767,6 +3889,31 @@ catch (ApiException<DisassociateIdentityProviderConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IdentityProviderConfigs.DisassociateIdentityProviderConfigAsResult(
+    new DisassociateIdentityProviderConfigRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateIdentityProviderConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2785,6 +3932,8 @@ catch (ApiException<DisassociateIdentityProviderConfigError> ex)
 **OnSuccess**: <code>[DisassociateIdentityProviderConfigResponse](src/AmazonEks/Models/DisassociateIdentityProviderConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DisassociateIdentityProviderConfigError](src/AmazonEks/Errors/DisassociateIdentityProviderConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateIdentityProviderConfigResponse, DisassociateIdentityProviderConfigError&gt;&gt; DisassociateIdentityProviderConfigAsResult(DisassociateIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2834,6 +3983,31 @@ catch (ApiException<ListIdentityProviderConfigsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IdentityProviderConfigs.ListIdentityProviderConfigsAsResult(
+    new ListIdentityProviderConfigsRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIdentityProviderConfigsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2852,6 +4026,8 @@ catch (ApiException<ListIdentityProviderConfigsError> ex)
 **OnSuccess**: <code>[ListIdentityProviderConfigsResponse](src/AmazonEks/Models/ListIdentityProviderConfigsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListIdentityProviderConfigsError](src/AmazonEks/Errors/ListIdentityProviderConfigsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIdentityProviderConfigsResponse, ListIdentityProviderConfigsError&gt;&gt; ListIdentityProviderConfigsAsResult(ListIdentityProviderConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2907,6 +4083,33 @@ catch (ApiException<CreateNodegroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NodeGroups.CreateNodegroupAsResult(new CreateNodegroupRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateNodegroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2925,6 +4128,8 @@ catch (ApiException<CreateNodegroupError> ex)
 **OnSuccess**: <code>[CreateNodegroupResponse](src/AmazonEks/Models/CreateNodegroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreateNodegroupError](src/AmazonEks/Errors/CreateNodegroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateNodegroupResponse, CreateNodegroupError&gt;&gt; CreateNodegroupAsResult(CreateNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2977,6 +4182,34 @@ catch (ApiException<DeleteNodegroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NodeGroups.DeleteNodegroupAsResult(new DeleteNodegroupRequest
+{
+    ClusterName = "some example string",
+    NodegroupName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteNodegroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2995,6 +4228,8 @@ catch (ApiException<DeleteNodegroupError> ex)
 **OnSuccess**: <code>[DeleteNodegroupResponse](src/AmazonEks/Models/DeleteNodegroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeleteNodegroupError](src/AmazonEks/Errors/DeleteNodegroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteNodegroupResponse, DeleteNodegroupError&gt;&gt; DeleteNodegroupAsResult(DeleteNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3047,6 +4282,34 @@ catch (ApiException<DescribeNodegroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NodeGroups.DescribeNodegroupAsResult(new DescribeNodegroupRequest
+{
+    ClusterName = "some example string",
+    NodegroupName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeNodegroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3065,6 +4328,8 @@ catch (ApiException<DescribeNodegroupError> ex)
 **OnSuccess**: <code>[DescribeNodegroupResponse](src/AmazonEks/Models/DescribeNodegroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeNodegroupError](src/AmazonEks/Errors/DescribeNodegroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeNodegroupResponse, DescribeNodegroupError&gt;&gt; DescribeNodegroupAsResult(DescribeNodegroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3116,6 +4381,33 @@ catch (ApiException<ListNodegroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NodeGroups.ListNodegroupsAsResult(new ListNodegroupsRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNodegroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3134,6 +4426,8 @@ catch (ApiException<ListNodegroupsError> ex)
 **OnSuccess**: <code>[ListNodegroupsResponse](src/AmazonEks/Models/ListNodegroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListNodegroupsError](src/AmazonEks/Errors/ListNodegroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNodegroupsResponse, ListNodegroupsError&gt;&gt; ListNodegroupsAsResult(ListNodegroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3190,6 +4484,34 @@ catch (ApiException<ActivateCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ActivateCertificateAuthorityAsResult(new ActivateCertificateAuthorityRequest
+{
+    ClusterName = "some example string",
+    CertificateAuthorityId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ActivateCertificateAuthorityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3208,6 +4530,8 @@ catch (ApiException<ActivateCertificateAuthorityError> ex)
 **OnSuccess**: <code>[ActivateCertificateAuthorityResponse](src/AmazonEks/Models/ActivateCertificateAuthorityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ActivateCertificateAuthorityError](src/AmazonEks/Errors/ActivateCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ActivateCertificateAuthorityResponse, ActivateCertificateAuthorityError&gt;&gt; ActivateCertificateAuthorityAsResult(ActivateCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3259,6 +4583,33 @@ catch (ApiException<AssociateEncryptionConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateEncryptionConfigAsResult(new AssociateEncryptionConfigRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateEncryptionConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3277,6 +4628,8 @@ catch (ApiException<AssociateEncryptionConfigError> ex)
 **OnSuccess**: <code>[AssociateEncryptionConfigResponse](src/AmazonEks/Models/AssociateEncryptionConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[AssociateEncryptionConfigError](src/AmazonEks/Errors/AssociateEncryptionConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateEncryptionConfigResponse, AssociateEncryptionConfigError&gt;&gt; AssociateEncryptionConfigAsResult(AssociateEncryptionConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3328,6 +4681,33 @@ catch (ApiException<AssumeRoleForPodIdentityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssumeRoleForPodIdentityAsResult(new AssumeRoleForPodIdentityRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssumeRoleForPodIdentityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetEksAuthAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type EksAuthAccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3346,6 +4726,8 @@ catch (ApiException<AssumeRoleForPodIdentityError> ex)
 **OnSuccess**: <code>[AssumeRoleForPodIdentityResponse](src/AmazonEks/Models/AssumeRoleForPodIdentityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[AssumeRoleForPodIdentityError](src/AmazonEks/Errors/AssumeRoleForPodIdentityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssumeRoleForPodIdentityResponse, AssumeRoleForPodIdentityError&gt;&gt; AssumeRoleForPodIdentityAsResult(AssumeRoleForPodIdentityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3398,6 +4780,34 @@ catch (ApiException<CancelUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CancelUpdateAsResult(new CancelUpdateRequest
+{
+    Name = "some example string",
+    UpdateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3416,6 +4826,8 @@ catch (ApiException<CancelUpdateError> ex)
 **OnSuccess**: <code>[CancelUpdateResponse](src/AmazonEks/Models/CancelUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CancelUpdateError](src/AmazonEks/Errors/CancelUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelUpdateResponse, CancelUpdateError&gt;&gt; CancelUpdateAsResult(CancelUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3467,6 +4879,33 @@ catch (ApiException<DeregisterClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeregisterClusterAsResult(new DeregisterClusterRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeregisterClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3485,6 +4924,8 @@ catch (ApiException<DeregisterClusterError> ex)
 **OnSuccess**: <code>[DeregisterClusterResponse](src/AmazonEks/Models/DeregisterClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeregisterClusterError](src/AmazonEks/Errors/DeregisterClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeregisterClusterResponse, DeregisterClusterError&gt;&gt; DeregisterClusterAsResult(DeregisterClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3533,6 +4974,30 @@ catch (ApiException<DescribeClusterVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeClusterVersionsAsResult(new DescribeClusterVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeClusterVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3551,6 +5016,8 @@ catch (ApiException<DescribeClusterVersionsError> ex)
 **OnSuccess**: <code>[DescribeClusterVersionsResponse](src/AmazonEks/Models/DescribeClusterVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeClusterVersionsError](src/AmazonEks/Errors/DescribeClusterVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeClusterVersionsResponse, DescribeClusterVersionsError&gt;&gt; DescribeClusterVersionsAsResult(DescribeClusterVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3603,6 +5070,34 @@ catch (ApiException<DescribeInsightError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeInsightAsResult(new DescribeInsightRequest
+{
+    ClusterName = "some example string",
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInsightResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3621,6 +5116,8 @@ catch (ApiException<DescribeInsightError> ex)
 **OnSuccess**: <code>[DescribeInsightResponse](src/AmazonEks/Models/DescribeInsightResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeInsightError](src/AmazonEks/Errors/DescribeInsightError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInsightResponse, DescribeInsightError&gt;&gt; DescribeInsightAsResult(DescribeInsightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3672,6 +5169,33 @@ catch (ApiException<DescribeInsightsRefreshError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeInsightsRefreshAsResult(new DescribeInsightsRefreshRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInsightsRefreshResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3690,6 +5214,8 @@ catch (ApiException<DescribeInsightsRefreshError> ex)
 **OnSuccess**: <code>[DescribeInsightsRefreshResponse](src/AmazonEks/Models/DescribeInsightsRefreshResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeInsightsRefreshError](src/AmazonEks/Errors/DescribeInsightsRefreshError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInsightsRefreshResponse, DescribeInsightsRefreshError&gt;&gt; DescribeInsightsRefreshAsResult(DescribeInsightsRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3741,6 +5267,33 @@ catch (ApiException<ListInsightsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListInsightsAsResult(new ListInsightsRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInsightsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3759,6 +5312,8 @@ catch (ApiException<ListInsightsError> ex)
 **OnSuccess**: <code>[ListInsightsResponse](src/AmazonEks/Models/ListInsightsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListInsightsError](src/AmazonEks/Errors/ListInsightsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInsightsResponse, ListInsightsError&gt;&gt; ListInsightsAsResult(ListInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3807,6 +5362,30 @@ catch (ApiException<RegisterClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RegisterClusterAsResult(new RegisterClusterRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RegisterClusterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3825,6 +5404,8 @@ catch (ApiException<RegisterClusterError> ex)
 **OnSuccess**: <code>[RegisterClusterResponse](src/AmazonEks/Models/RegisterClusterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[RegisterClusterError](src/AmazonEks/Errors/RegisterClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RegisterClusterResponse, RegisterClusterError&gt;&gt; RegisterClusterAsResult(RegisterClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3876,6 +5457,33 @@ catch (ApiException<StartInsightsRefreshError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartInsightsRefreshAsResult(new StartInsightsRefreshRequest
+{
+    ClusterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartInsightsRefreshResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3894,6 +5502,8 @@ catch (ApiException<StartInsightsRefreshError> ex)
 **OnSuccess**: <code>[StartInsightsRefreshResponse](src/AmazonEks/Models/StartInsightsRefreshResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[StartInsightsRefreshError](src/AmazonEks/Errors/StartInsightsRefreshError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartInsightsRefreshResponse, StartInsightsRefreshError&gt;&gt; StartInsightsRefreshAsResult(StartInsightsRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3946,6 +5556,34 @@ catch (ApiException<UpdateAddonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateAddonAsResult(new UpdateAddonRequest
+{
+    ClusterName = "some example string",
+    AddonName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAddonResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3964,6 +5602,8 @@ catch (ApiException<UpdateAddonError> ex)
 **OnSuccess**: <code>[UpdateAddonResponse](src/AmazonEks/Models/UpdateAddonResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateAddonError](src/AmazonEks/Errors/UpdateAddonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAddonResponse, UpdateAddonError&gt;&gt; UpdateAddonAsResult(UpdateAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4015,6 +5655,33 @@ catch (ApiException<UpdateClusterConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateClusterConfigAsResult(new UpdateClusterConfigRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateClusterConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4033,6 +5700,8 @@ catch (ApiException<UpdateClusterConfigError> ex)
 **OnSuccess**: <code>[UpdateClusterConfigResponse](src/AmazonEks/Models/UpdateClusterConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterConfigError](src/AmazonEks/Errors/UpdateClusterConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateClusterConfigResponse, UpdateClusterConfigError&gt;&gt; UpdateClusterConfigAsResult(UpdateClusterConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4085,6 +5754,34 @@ catch (ApiException<UpdateNodegroupConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateNodegroupConfigAsResult(new UpdateNodegroupConfigRequest
+{
+    ClusterName = "some example string",
+    NodegroupName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateNodegroupConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4103,6 +5800,8 @@ catch (ApiException<UpdateNodegroupConfigError> ex)
 **OnSuccess**: <code>[UpdateNodegroupConfigResponse](src/AmazonEks/Models/UpdateNodegroupConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateNodegroupConfigError](src/AmazonEks/Errors/UpdateNodegroupConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateNodegroupConfigResponse, UpdateNodegroupConfigError&gt;&gt; UpdateNodegroupConfigAsResult(UpdateNodegroupConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4155,6 +5854,34 @@ catch (ApiException<UpdateNodegroupVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateNodegroupVersionAsResult(new UpdateNodegroupVersionRequest
+{
+    ClusterName = "some example string",
+    NodegroupName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateNodegroupVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4173,6 +5900,8 @@ catch (ApiException<UpdateNodegroupVersionError> ex)
 **OnSuccess**: <code>[UpdateNodegroupVersionResponse](src/AmazonEks/Models/UpdateNodegroupVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateNodegroupVersionError](src/AmazonEks/Errors/UpdateNodegroupVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateNodegroupVersionResponse, UpdateNodegroupVersionError&gt;&gt; UpdateNodegroupVersionAsResult(UpdateNodegroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4226,6 +5955,31 @@ catch (ApiException<CreatePodIdentityAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PodIdentityAssociations.CreatePodIdentityAssociationAsResult(
+    new CreatePodIdentityAssociationRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePodIdentityAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4244,6 +5998,8 @@ catch (ApiException<CreatePodIdentityAssociationError> ex)
 **OnSuccess**: <code>[CreatePodIdentityAssociationResponse](src/AmazonEks/Models/CreatePodIdentityAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[CreatePodIdentityAssociationError](src/AmazonEks/Errors/CreatePodIdentityAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePodIdentityAssociationResponse, CreatePodIdentityAssociationError&gt;&gt; CreatePodIdentityAssociationAsResult(CreatePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4297,6 +6053,35 @@ catch (ApiException<DeletePodIdentityAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PodIdentityAssociations.DeletePodIdentityAssociationAsResult(
+    new DeletePodIdentityAssociationRequest
+    {
+        ClusterName = "some example string",
+        AssociationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePodIdentityAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4315,6 +6100,8 @@ catch (ApiException<DeletePodIdentityAssociationError> ex)
 **OnSuccess**: <code>[DeletePodIdentityAssociationResponse](src/AmazonEks/Models/DeletePodIdentityAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DeletePodIdentityAssociationError](src/AmazonEks/Errors/DeletePodIdentityAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePodIdentityAssociationResponse, DeletePodIdentityAssociationError&gt;&gt; DeletePodIdentityAssociationAsResult(DeletePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4368,6 +6155,35 @@ catch (ApiException<DescribePodIdentityAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PodIdentityAssociations.DescribePodIdentityAssociationAsResult(
+    new DescribePodIdentityAssociationRequest
+    {
+        ClusterName = "some example string",
+        AssociationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePodIdentityAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4386,6 +6202,8 @@ catch (ApiException<DescribePodIdentityAssociationError> ex)
 **OnSuccess**: <code>[DescribePodIdentityAssociationResponse](src/AmazonEks/Models/DescribePodIdentityAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribePodIdentityAssociationError](src/AmazonEks/Errors/DescribePodIdentityAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePodIdentityAssociationResponse, DescribePodIdentityAssociationError&gt;&gt; DescribePodIdentityAssociationAsResult(DescribePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4435,6 +6253,31 @@ catch (ApiException<ListPodIdentityAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PodIdentityAssociations.ListPodIdentityAssociationsAsResult(
+    new ListPodIdentityAssociationsRequest { ClusterName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPodIdentityAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4453,6 +6296,8 @@ catch (ApiException<ListPodIdentityAssociationsError> ex)
 **OnSuccess**: <code>[ListPodIdentityAssociationsResponse](src/AmazonEks/Models/ListPodIdentityAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListPodIdentityAssociationsError](src/AmazonEks/Errors/ListPodIdentityAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPodIdentityAssociationsResponse, ListPodIdentityAssociationsError&gt;&gt; ListPodIdentityAssociationsAsResult(ListPodIdentityAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4506,6 +6351,35 @@ catch (ApiException<UpdatePodIdentityAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PodIdentityAssociations.UpdatePodIdentityAssociationAsResult(
+    new UpdatePodIdentityAssociationRequest
+    {
+        ClusterName = "some example string",
+        AssociationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePodIdentityAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4524,6 +6398,8 @@ catch (ApiException<UpdatePodIdentityAssociationError> ex)
 **OnSuccess**: <code>[UpdatePodIdentityAssociationResponse](src/AmazonEks/Models/UpdatePodIdentityAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdatePodIdentityAssociationError](src/AmazonEks/Errors/UpdatePodIdentityAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePodIdentityAssociationResponse, UpdatePodIdentityAssociationError&gt;&gt; UpdatePodIdentityAssociationAsResult(UpdatePodIdentityAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4579,6 +6455,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4597,6 +6500,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonEks/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonEks/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4645,6 +6550,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4663,6 +6592,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonEks/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4715,6 +6646,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4733,6 +6692,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonEks/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4789,6 +6750,34 @@ catch (ApiException<DescribeUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Updates.DescribeUpdateAsResult(new DescribeUpdateRequest
+{
+    Name = "some example string",
+    UpdateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4807,6 +6796,8 @@ catch (ApiException<DescribeUpdateError> ex)
 **OnSuccess**: <code>[DescribeUpdateResponse](src/AmazonEks/Models/DescribeUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[DescribeUpdateError](src/AmazonEks/Errors/DescribeUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeUpdateResponse, DescribeUpdateError&gt;&gt; DescribeUpdateAsResult(DescribeUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4855,6 +6846,30 @@ catch (ApiException<ListUpdatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Updates.ListUpdatesAsResult(new ListUpdatesRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUpdatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4873,6 +6888,8 @@ catch (ApiException<ListUpdatesError> ex)
 **OnSuccess**: <code>[ListUpdatesResponse](src/AmazonEks/Models/ListUpdatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[ListUpdatesError](src/AmazonEks/Errors/ListUpdatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUpdatesResponse, ListUpdatesError&gt;&gt; ListUpdatesAsResult(ListUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4925,6 +6942,34 @@ catch (ApiException<UpdateAddon2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Updates.UpdateAddon2AsResult(new UpdateAddon2Request
+{
+    ClusterName = "some example string",
+    AddonName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAddonResponseAmazonElasticKubernetesServiceUpdatesApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4943,6 +6988,8 @@ catch (ApiException<UpdateAddon2Error> ex)
 **OnSuccess**: <code>[UpdateAddonResponseAmazonElasticKubernetesServiceUpdatesApi](src/AmazonEks/Models/UpdateAddonResponseAmazonElasticKubernetesServiceUpdatesApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateAddon2Error](src/AmazonEks/Errors/UpdateAddon2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAddonResponseAmazonElasticKubernetesServiceUpdatesApi, UpdateAddon2Error&gt;&gt; UpdateAddon2AsResult(UpdateAddon2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4994,6 +7041,33 @@ catch (ApiException<UpdateClusterVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Updates.UpdateClusterVersionAsResult(new UpdateClusterVersionRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateClusterVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetClientException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ClientException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5012,6 +7086,8 @@ catch (ApiException<UpdateClusterVersionError> ex)
 **OnSuccess**: <code>[UpdateClusterVersionResponse](src/AmazonEks/Models/UpdateClusterVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEks/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterVersionError](src/AmazonEks/Errors/UpdateClusterVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateClusterVersionResponse, UpdateClusterVersionError&gt;&gt; UpdateClusterVersionAsResult(UpdateClusterVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

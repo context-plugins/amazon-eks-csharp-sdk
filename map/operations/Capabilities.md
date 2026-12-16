@@ -12,6 +12,7 @@ Accessor: `client.Capabilities` · Source: `src/AmazonEks/Api/Capabilities.cs` �
 - **Signature**: `CreateCapability(CreateCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `CreateCapabilityResponse`
+- **Result**: `Task<ApiResult<CreateCapabilityResponse, CreateCapabilityError>> CreateCapabilityAsResult(CreateCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCapabilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Capabilities` · Source: `src/AmazonEks/Api/Capabilities.cs` �
 - **Signature**: `DeleteCapability(DeleteCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `CapabilityName`
 - **Returns**: `DeleteCapabilityResponse`
+- **Result**: `Task<ApiResult<DeleteCapabilityResponse, DeleteCapabilityError>> DeleteCapabilityAsResult(DeleteCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCapabilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Capabilities` · Source: `src/AmazonEks/Api/Capabilities.cs` �
 - **Signature**: `DescribeCapability(DescribeCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `CapabilityName`
 - **Returns**: `DescribeCapabilityResponse`
+- **Result**: `Task<ApiResult<DescribeCapabilityResponse, DescribeCapabilityError>> DescribeCapabilityAsResult(DescribeCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCapabilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.Capabilities` · Source: `src/AmazonEks/Api/Capabilities.cs` �
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListCapabilitiesResponse`
+- **Result**: `Task<ApiResult<ListCapabilitiesResponse, ListCapabilitiesError>> ListCapabilitiesAsResult(ListCapabilitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCapabilitiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.Capabilities` · Source: `src/AmazonEks/Api/Capabilities.cs` �
 - **Signature**: `UpdateCapability(UpdateCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `CapabilityName`
 - **Returns**: `UpdateCapabilityResponse`
+- **Result**: `Task<ApiResult<UpdateCapabilityResponse, UpdateCapabilityError>> UpdateCapabilityAsResult(UpdateCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCapabilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

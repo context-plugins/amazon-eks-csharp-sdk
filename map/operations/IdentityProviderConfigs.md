@@ -12,6 +12,7 @@ Accessor: `client.IdentityProviderConfigs` · Source: `src/AmazonEks/Api/Identit
 - **Signature**: `AssociateIdentityProviderConfig(AssociateIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `AssociateIdentityProviderConfigResponse`
+- **Result**: `Task<ApiResult<AssociateIdentityProviderConfigResponse, AssociateIdentityProviderConfigError>> AssociateIdentityProviderConfigAsResult(AssociateIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateIdentityProviderConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.IdentityProviderConfigs` · Source: `src/AmazonEks/Api/Identit
 - **Signature**: `DescribeIdentityProviderConfig(DescribeIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `DescribeIdentityProviderConfigResponse`
+- **Result**: `Task<ApiResult<DescribeIdentityProviderConfigResponse, DescribeIdentityProviderConfigError>> DescribeIdentityProviderConfigAsResult(DescribeIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeIdentityProviderConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.IdentityProviderConfigs` · Source: `src/AmazonEks/Api/Identit
 - **Signature**: `DisassociateIdentityProviderConfig(DisassociateIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `DisassociateIdentityProviderConfigResponse`
+- **Result**: `Task<ApiResult<DisassociateIdentityProviderConfigResponse, DisassociateIdentityProviderConfigError>> DisassociateIdentityProviderConfigAsResult(DisassociateIdentityProviderConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateIdentityProviderConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.IdentityProviderConfigs` · Source: `src/AmazonEks/Api/Identit
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListIdentityProviderConfigsResponse`
+- **Result**: `Task<ApiResult<ListIdentityProviderConfigsResponse, ListIdentityProviderConfigsError>> ListIdentityProviderConfigsAsResult(ListIdentityProviderConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIdentityProviderConfigsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

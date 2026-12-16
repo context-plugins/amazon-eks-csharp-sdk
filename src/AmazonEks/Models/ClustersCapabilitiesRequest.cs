@@ -61,8 +61,9 @@ public record ClustersCapabilitiesRequest
     /// <summary>
     /// Specifies how Kubernetes resources managed by the capability should be handled when the capability is deleted. Currently, the only supported value is RETAIN which retains all Kubernetes resources managed by the capability when the capability is deleted. Because resources are retained, all Kubernetes resources created by the capability should be deleted from the cluster before deleting the capability itself. After the capability is deleted, these resources become difficult to manage because the controller is no longer available.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("deletePropagationPolicy")]
-    public string DeletePropagationPolicy { get; } = "RETAIN";
+    public string DeletePropagationPolicy { get; private init; } = "RETAIN";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -12,6 +12,7 @@ Accessor: `client.FargateProfiles` · Source: `src/AmazonEks/Api/FargateProfiles
 - **Signature**: `CreateFargateProfile(CreateFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `CreateFargateProfileResponse`
+- **Result**: `Task<ApiResult<CreateFargateProfileResponse, CreateFargateProfileError>> CreateFargateProfileAsResult(CreateFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFargateProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.FargateProfiles` · Source: `src/AmazonEks/Api/FargateProfiles
 - **Signature**: `DeleteFargateProfile(DeleteFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `FargateProfileName`
 - **Returns**: `DeleteFargateProfileResponse`
+- **Result**: `Task<ApiResult<DeleteFargateProfileResponse, DeleteFargateProfileError>> DeleteFargateProfileAsResult(DeleteFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFargateProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.FargateProfiles` · Source: `src/AmazonEks/Api/FargateProfiles
 - **Signature**: `DescribeFargateProfile(DescribeFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `FargateProfileName`
 - **Returns**: `DescribeFargateProfileResponse`
+- **Result**: `Task<ApiResult<DescribeFargateProfileResponse, DescribeFargateProfileError>> DescribeFargateProfileAsResult(DescribeFargateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFargateProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +70,7 @@ Accessor: `client.FargateProfiles` · Source: `src/AmazonEks/Api/FargateProfiles
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListFargateProfilesResponse`
+- **Result**: `Task<ApiResult<ListFargateProfilesResponse, ListFargateProfilesError>> ListFargateProfilesAsResult(ListFargateProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFargateProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

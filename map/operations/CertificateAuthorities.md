@@ -12,6 +12,7 @@ Accessor: `client.CertificateAuthorities` · Source: `src/AmazonEks/Api/Certific
 - **Signature**: `CreateCertificateAuthority(CreateCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `CreateCertificateAuthorityResponse`
+- **Result**: `Task<ApiResult<CreateCertificateAuthorityResponse, CreateCertificateAuthorityError>> CreateCertificateAuthorityAsResult(CreateCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.CertificateAuthorities` · Source: `src/AmazonEks/Api/Certific
   - required: `ClusterName`, `CertificateAuthorityId`
 - **Query params (wire ← C#)**: `clientRequestToken` ← `ClientRequestToken`
 - **Returns**: `DeleteCertificateAuthorityResponse`
+- **Result**: `Task<ApiResult<DeleteCertificateAuthorityResponse, DeleteCertificateAuthorityError>> DeleteCertificateAuthorityAsResult(DeleteCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.CertificateAuthorities` · Source: `src/AmazonEks/Api/Certific
 - **Signature**: `DescribeCertificateAuthority(DescribeCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `CertificateAuthorityId`
 - **Returns**: `DescribeCertificateAuthorityResponse`
+- **Result**: `Task<ApiResult<DescribeCertificateAuthorityResponse, DescribeCertificateAuthorityError>> DescribeCertificateAuthorityAsResult(DescribeCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.CertificateAuthorities` · Source: `src/AmazonEks/Api/Certific
   - required: `ClusterName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListCertificateAuthoritiesResponse`
+- **Result**: `Task<ApiResult<ListCertificateAuthoritiesResponse, ListCertificateAuthoritiesError>> ListCertificateAuthoritiesAsResult(ListCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCertificateAuthoritiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `ActivateCertificateAuthority(ActivateCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `CertificateAuthorityId`
 - **Returns**: `ActivateCertificateAuthorityResponse`
+- **Result**: `Task<ApiResult<ActivateCertificateAuthorityResponse, ActivateCertificateAuthorityError>> ActivateCertificateAuthorityAsResult(ActivateCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActivateCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `AssociateEncryptionConfig(AssociateEncryptionConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `AssociateEncryptionConfigResponse`
+- **Result**: `Task<ApiResult<AssociateEncryptionConfigResponse, AssociateEncryptionConfigError>> AssociateEncryptionConfigAsResult(AssociateEncryptionConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateEncryptionConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `AssumeRoleForPodIdentity(AssumeRoleForPodIdentityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `AssumeRoleForPodIdentityResponse`
+- **Result**: `Task<ApiResult<AssumeRoleForPodIdentityResponse, AssumeRoleForPodIdentityError>> AssumeRoleForPodIdentityAsResult(AssumeRoleForPodIdentityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssumeRoleForPodIdentityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetEksAuthAccessDeniedException([NotNullWhen(true)] out EksAuthAccessDeniedException? value)` [400] · `TryGetEksAuthResourceNotFoundException([NotNullWhen(true)] out EksAuthResourceNotFoundException? value)` [404] · `TryGetEksAuthThrottlingException([NotNullWhen(true)] out EksAuthThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetEksAuthServiceUnavailableException([NotNullWhen(true)] out EksAuthServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `CancelUpdate(CancelUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`, `UpdateId`
 - **Returns**: `CancelUpdateResponse`
+- **Result**: `Task<ApiResult<CancelUpdateResponse, CancelUpdateError>> CancelUpdateAsResult(CancelUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelUpdateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +100,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `DeregisterCluster(DeregisterClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `DeregisterClusterResponse`
+- **Result**: `Task<ApiResult<DeregisterClusterResponse, DeregisterClusterError>> DeregisterClusterAsResult(DeregisterClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeregisterClusterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +122,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `DescribeClusterVersions(DescribeClusterVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `clusterType` ← `ClusterType`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `defaultOnly` ← `DefaultOnly`, `includeAll` ← `IncludeAll`, `clusterVersions` ← `ClusterVersions`, `status` ← `Status`, `versionStatus` ← `VersionStatus`
 - **Returns**: `DescribeClusterVersionsResponse`
+- **Result**: `Task<ApiResult<DescribeClusterVersionsResponse, DescribeClusterVersionsError>> DescribeClusterVersionsAsResult(DescribeClusterVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeClusterVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -136,6 +142,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `DescribeInsight(DescribeInsightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `Id`
 - **Returns**: `DescribeInsightResponse`
+- **Result**: `Task<ApiResult<DescribeInsightResponse, DescribeInsightError>> DescribeInsightAsResult(DescribeInsightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeInsightError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -154,6 +161,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `DescribeInsightsRefresh(DescribeInsightsRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `DescribeInsightsRefreshResponse`
+- **Result**: `Task<ApiResult<DescribeInsightsRefreshResponse, DescribeInsightsRefreshError>> DescribeInsightsRefreshAsResult(DescribeInsightsRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeInsightsRefreshError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -172,6 +180,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `ListInsights(ListInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `ListInsightsResponse`
+- **Result**: `Task<ApiResult<ListInsightsResponse, ListInsightsError>> ListInsightsAsResult(ListInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInsightsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -190,6 +199,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Auth**: `options.Sigv4`
 - **Signature**: `RegisterCluster(RegisterClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `RegisterClusterResponse`
+- **Result**: `Task<ApiResult<RegisterClusterResponse, RegisterClusterError>> RegisterClusterAsResult(RegisterClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterClusterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetResourcePropagationDelayException([NotNullWhen(true)] out ResourcePropagationDelayException? value)` [428] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -212,6 +222,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `StartInsightsRefresh(StartInsightsRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`
 - **Returns**: `StartInsightsRefreshResponse`
+- **Result**: `Task<ApiResult<StartInsightsRefreshResponse, StartInsightsRefreshError>> StartInsightsRefreshAsResult(StartInsightsRefreshRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartInsightsRefreshError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -230,6 +241,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `UpdateAddon(UpdateAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `AddonName`
 - **Returns**: `UpdateAddonResponse`
+- **Result**: `Task<ApiResult<UpdateAddonResponse, UpdateAddonError>> UpdateAddonAsResult(UpdateAddonRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAddonError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -250,6 +262,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `UpdateClusterConfig(UpdateClusterConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `UpdateClusterConfigResponse`
+- **Result**: `Task<ApiResult<UpdateClusterConfigResponse, UpdateClusterConfigError>> UpdateClusterConfigAsResult(UpdateClusterConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateClusterConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -271,6 +284,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `UpdateNodegroupConfig(UpdateNodegroupConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `NodegroupName`
 - **Returns**: `UpdateNodegroupConfigResponse`
+- **Result**: `Task<ApiResult<UpdateNodegroupConfigResponse, UpdateNodegroupConfigError>> UpdateNodegroupConfigAsResult(UpdateNodegroupConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateNodegroupConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -291,6 +305,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEks/Api/Operations.cs` · 15
 - **Signature**: `UpdateNodegroupVersion(UpdateNodegroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClusterName`, `NodegroupName`
 - **Returns**: `UpdateNodegroupVersionResponse`
+- **Result**: `Task<ApiResult<UpdateNodegroupVersionResponse, UpdateNodegroupVersionError>> UpdateNodegroupVersionAsResult(UpdateNodegroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateNodegroupVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetClientException([NotNullWhen(true)] out ClientException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetServerException([NotNullWhen(true)] out ServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
